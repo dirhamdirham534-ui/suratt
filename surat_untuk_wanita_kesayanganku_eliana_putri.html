@@ -740,7 +740,7 @@
             </div>
 
             <!-- ====================================================================
-                 TOOLBAR MELAYANG KONTROL TAMBAHAN (Menu Awal, Tabur Bunga, Lagu, Ubah Surat)
+                 TOOLBAR MELAYANG KONTROL TAMBAHAN (Menu Awal & Tabur Bunga)
                  ==================================================================== -->
             <div class="mt-7 glass-toolbar rounded-full p-2 flex flex-wrap items-center justify-center gap-2 max-w-fit mx-auto">
                 <!-- 1. Menu Awal -->
@@ -756,120 +756,98 @@
                     <span>🌸</span>
                     <span>Tabur Bunga</span>
                 </button>
-
-                <!-- 3. Ubah Surat -->
-                <button type="button" onclick="toggleEditModal(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 hover:bg-white text-theme-primary font-medium text-xs sm:text-sm border border-theme-gold/60 shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer">
-                    <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
-                    <span>Ubah Surat</span>
-                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- ========================================================================
-         MODAL EDITOR KUSTOMISASI LENGKAP (SAMBUTAN, 3 LEMBAR SURAT, & TEMA)
-         ======================================================================== -->
-    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-sm">
-        <div class="ivory-paper w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between mb-4 border-b border-theme-gold/30 pb-3">
-                <div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-theme-primary">Sesuaikan Isi Surat</h3>
-                    <p class="text-xs opacity-70">Ubah sambutan, setiap lembar surat, dan tema bunga</p>
-                </div>
-                <button type="button" onclick="toggleEditModal(false)" class="opacity-60 hover:opacity-100 p-1.5 rounded-full cursor-pointer">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <form onsubmit="saveCustomLetter(event)" class="space-y-4">
-                <!-- Pilihan 3 Tema Warna -->
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-2">Tema Warna Romantis</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="applyTheme('rose')" id="theme-opt-rose" class="theme-opt flex flex-col items-center p-2 rounded-xl border-2 border-rose-600 bg-rose-50/90 text-xs font-medium text-rose-950 cursor-pointer">
-                            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-rose-800 to-pink-300 mb-1"></span>
-                            <span>Mawar Senja</span>
-                        </button>
-                        <button type="button" onclick="applyTheme('tulip')" id="theme-opt-tulip" class="theme-opt flex flex-col items-center p-2 rounded-xl border border-pink-200 bg-pink-50/70 text-xs font-medium text-pink-950 cursor-pointer">
-                            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-pink-600 to-fuchsia-200 mb-1"></span>
-                            <span>Peony Lembut</span>
-                        </button>
-                        <button type="button" onclick="applyTheme('malam')" id="theme-opt-malam" class="theme-opt flex flex-col items-center p-2 rounded-xl border border-amber-300 bg-rose-950 text-xs font-medium text-amber-100 cursor-pointer">
-                            <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-rose-950 to-amber-400 mb-1"></span>
-                            <span>Malam Hangat</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Input Teks Sambutan Awal -->
-                <div>
-                    <label for="inputWelcome" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Sambutan Menu Awal</label>
-                    <textarea id="inputWelcome" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-garamond text-base"></textarea>
-                </div>
-
-                <!-- Input Nama Penerima & Tanggal -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="inputRecipient" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Nama Penerima</label>
-                        <input type="text" id="inputRecipient" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-serif text-sm">
-                    </div>
-                    <div>
-                        <label for="inputDate" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Keterangan Waktu/Tanggal</label>
-                        <input type="text" id="inputDate" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-garamond text-base">
-                    </div>
-                </div>
-
-                <!-- Input Lembar 1: Pembuka -->
-                <div>
-                    <label for="inputSheet1" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Lembar I • Pembuka</label>
-                    <textarea id="inputSheet1" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-garamond text-base"></textarea>
-                </div>
-
-                <!-- Input Lembar 2: Isi Surat & Kutipan Puitis -->
-                <div>
-                    <label for="inputSheet2" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Lembar II • Isi Surat</label>
-                    <textarea id="inputSheet2" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-garamond text-base"></textarea>
-                </div>
-
-                <div>
-                    <label for="inputQuote" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Kutipan Puitis (Lembar II)</label>
-                    <textarea id="inputQuote" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-serif italic text-sm"></textarea>
-                </div>
-
-                <!-- Input Lembar 3: Penutup & Nama Pengirim -->
-                <div>
-                    <label for="inputSheet3" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Lembar III • Penutup</label>
-                    <textarea id="inputSheet3" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-garamond text-base"></textarea>
-                </div>
-
-                <div>
-                    <label for="inputSender" class="block text-xs font-semibold uppercase tracking-wider opacity-80 mb-1">Nama Pengirim</label>
-                    <input type="text" id="inputSender" required class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-theme-gold/70 focus:outline-none focus:ring-2 focus:ring-rose-400 font-serif text-sm">
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-2.5">
-                    <button type="button" onclick="toggleEditModal(false)" class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium opacity-75 hover:opacity-100 cursor-pointer">
-                        Batal
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-theme-btn text-amber-50 shadow-md hover:shadow-lg border border-theme-gold cursor-pointer">
-                        Simpan Perubahan
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Toast Notifikasi Halus -->
     <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-theme-btn text-amber-50 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg border border-theme-gold opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
-        Surat berhasil diperbarui!
+        Pelukan hangat terkirim!
     </div>
 
     <script>
+        /**
+         * ============================================================================
+         * EFEK SUARA LEMBUT MEMBALIK LEMBARAN KERTAS (WEB AUDIO API)
+         * ============================================================================
+         */
+        let paperAudioCtx = null;
+
+        function playPageTurnSound(direction = 'next') {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                if (!paperAudioCtx) {
+                    paperAudioCtx = new AudioContextClass();
+                }
+                if (paperAudioCtx.state === 'suspended') {
+                    paperAudioCtx.resume();
+                }
+
+                const now = paperAudioCtx.currentTime;
+                const duration = 0.34;
+                const sampleRate = paperAudioCtx.sampleRate;
+                const frameCount = Math.floor(sampleRate * duration);
+
+                // Buat buffer noise lembut bertekstur gesekan kertas ivory
+                const noiseBuffer = paperAudioCtx.createBuffer(1, frameCount, sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                let lastOut = 0;
+
+                for (let i = 0; i < frameCount; i++) {
+                    const t = i / frameCount;
+                    const white = Math.random() * 2 - 1;
+                    lastOut = (lastOut + 0.18 * white) / 1.18;
+
+                    // Amplop dua gelombang: angkatan ujung kertas + sapuan halus saat lembar berpindah
+                    const liftEnvelope = Math.sin(Math.min(1, t * 2.4) * Math.PI) * 0.65;
+                    const slideEnvelope = Math.pow(Math.sin(t * Math.PI), 1.6);
+                    data[i] = lastOut * (liftEnvelope * 0.45 + slideEnvelope * 0.85);
+                }
+
+                const noiseSource = paperAudioCtx.createBufferSource();
+                noiseSource.buffer = noiseBuffer;
+
+                // Filter bandpass untuk karakter suara lembaran surat yang alami
+                const bandpass = paperAudioCtx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.Q.setValueAtTime(1.35, now);
+
+                if (direction === 'next') {
+                    bandpass.frequency.setValueAtTime(850, now);
+                    bandpass.frequency.exponentialRampToValueAtTime(2100, now + duration * 0.55);
+                    bandpass.frequency.exponentialRampToValueAtTime(1150, now + duration);
+                } else {
+                    bandpass.frequency.setValueAtTime(1750, now);
+                    bandpass.frequency.exponentialRampToValueAtTime(950, now + duration * 0.6);
+                    bandpass.frequency.exponentialRampToValueAtTime(1450, now + duration);
+                }
+
+                const highShelf = paperAudioCtx.createBiquadFilter();
+                highShelf.type = 'highshelf';
+                highShelf.frequency.setValueAtTime(3000, now);
+                highShelf.gain.setValueAtTime(4, now);
+
+                const gainNode = paperAudioCtx.createGain();
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.linearRampToValueAtTime(0.24, now + 0.05);
+                gainNode.gain.exponentialRampToValueAtTime(0.14, now + duration * 0.55);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                noiseSource.connect(bandpass);
+                bandpass.connect(highShelf);
+                highShelf.connect(gainNode);
+                gainNode.connect(paperAudioCtx.destination);
+
+                noiseSource.start(now);
+                noiseSource.stop(now + duration);
+            } catch (err) {
+                // Abaikan jika browser membatasi pemutaran audio otomatis
+            }
+        }
+
         /**
          * ============================================================================
          * 1. NAVIGASI MENU AWAL & TUMPUKAN 3 LEMBAR SURAT INTERAKTIF
@@ -892,6 +870,7 @@
             letterSection.classList.remove('hidden');
             letterSection.classList.add('animate-entrance');
 
+            playPageTurnSound('next');
             navigateSheet(1, true);
             burstPetals();
         }
@@ -901,12 +880,13 @@
             const welcomeScreen = document.getElementById('welcomeScreen');
             const letterSection = document.getElementById('letterStackSection');
 
+            playPageTurnSound('prev');
             letterSection.classList.add('hidden');
             welcomeScreen.classList.remove('hidden');
             welcomeScreen.classList.add('animate-entrance');
         }
 
-        // Berpindah antar lembar surat (1, 2, 3) dengan animasi membalik kertas
+        // Berpindah antar lembar surat (1, 2, 3) dengan animasi & efek suara membalik kertas
         function navigateSheet(targetSheet, skipAnimation = false) {
             if (targetSheet < 1 || targetSheet > totalSheets) return;
 
@@ -950,7 +930,10 @@
             if (btnPrev) btnPrev.disabled = currentSheet === 1;
             if (btnNext) btnNext.disabled = currentSheet === totalSheets;
 
-            // Efek animasi membalik kertas
+            // Efek suara & animasi membalik kertas
+            if (!skipAnimation) {
+                playPageTurnSound(direction);
+            }
             if (!skipAnimation && activeCard && stackWrapper) {
                 stackWrapper.classList.add('flipping');
                 activeCard.classList.remove('animate-sheet-next', 'animate-sheet-prev');
@@ -1059,8 +1042,7 @@
 
         window.addEventListener('keydown', (e) => {
             const letterVisible = !document.getElementById('letterStackSection').classList.contains('hidden');
-            const modalHidden = document.getElementById('editModal').classList.contains('hidden');
-            if (!letterVisible || !modalHidden) return;
+            if (!letterVisible) return;
 
             if (e.key === 'ArrowRight' && currentSheet < totalSheets) {
                 navigateSheet(currentSheet + 1);
@@ -1071,72 +1053,9 @@
 
         /**
          * ============================================================================
-         * 3. MODAL EDITOR SURAT & PENGATURAN TEMA
+         * 3. NOTIFIKASI HALUS (TOAST)
          * ============================================================================
          */
-        let currentTheme = 'rose';
-
-        function toggleEditModal(show) {
-            const modal = document.getElementById('editModal');
-            if (!modal) return;
-
-            if (show) {
-                document.getElementById('inputWelcome').value = document.getElementById('displayWelcomeText').innerText.replace(/^"|"$/g, '').trim();
-                document.getElementById('inputRecipient').value = document.getElementById('displayRecipient').innerText.trim();
-                document.getElementById('inputDate').value = document.getElementById('displayDate').innerText.trim();
-                document.getElementById('inputSheet1').value = document.getElementById('displaySheet1Text').innerText.trim();
-                document.getElementById('inputSheet2').value = document.getElementById('displaySheet2Text').innerText.trim();
-                document.getElementById('inputQuote').value = document.getElementById('displaySheet2Quote').innerText.trim();
-                document.getElementById('inputSheet3').value = document.getElementById('displaySheet3Text').innerText.trim();
-                document.getElementById('inputSender').value = document.getElementById('displaySender').innerText.trim();
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function applyTheme(themeName) {
-            currentTheme = themeName;
-            document.body.setAttribute('data-theme', themeName);
-
-            document.querySelectorAll('.theme-opt').forEach(btn => {
-                btn.classList.remove('border-2', 'border-rose-600', 'ring-2', 'ring-amber-400');
-            });
-            const activeOpt = document.getElementById(`theme-opt-${themeName}`);
-            if (activeOpt) {
-                activeOpt.classList.add('border-2', 'border-rose-600', 'ring-2', 'ring-amber-400');
-            }
-        }
-
-        function saveCustomLetter(event) {
-            event.preventDefault();
-
-            const welcomeVal = document.getElementById('inputWelcome').value.trim();
-            const recipientVal = document.getElementById('inputRecipient').value.trim();
-            const dateVal = document.getElementById('inputDate').value.trim();
-            const sheet1Val = document.getElementById('inputSheet1').value.trim();
-            const sheet2Val = document.getElementById('inputSheet2').value.trim();
-            const quoteVal = document.getElementById('inputQuote').value.trim();
-            const sheet3Val = document.getElementById('inputSheet3').value.trim();
-            const senderVal = document.getElementById('inputSender').value.trim();
-
-            document.getElementById('displayWelcomeText').innerText = `"${welcomeVal}"`;
-            document.getElementById('displayRecipient').innerText = recipientVal;
-            document.getElementById('displayDate').innerText = dateVal;
-            document.getElementById('displaySheet1Text').innerHTML = sheet1Val.split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('');
-            document.getElementById('displaySheet2Text').innerHTML = sheet2Val.split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('');
-            document.getElementById('displaySheet2Quote').innerText = quoteVal;
-            document.getElementById('displaySheet3Text').innerHTML = sheet3Val.split('\n').filter(Boolean).map(p => `<p>${p}</p>`).join('');
-            document.getElementById('displaySender').innerText = senderVal;
-
-            toggleEditModal(false);
-            burstPetals();
-            showToast('Perubahan surat berhasil disimpan ✨');
-        }
-
         function showToast(message) {
             const toast = document.getElementById('toastNotification');
             if (!toast) return;
